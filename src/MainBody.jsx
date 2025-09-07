@@ -1,11 +1,49 @@
-import React from 'react';
+import React, { useState } from 'react';
+import reviews from './reviews.json'
+import services from './services.json'
 
 const MainBody = () => {
+  // State to manage form submission status
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitMessage, setSubmitMessage] = useState('');
+
   // --- Form submission logic ---
-  const handleQuerySubmit = (e) => {
+  const handleQuerySubmit = async (e) => {
     e.preventDefault(); // Prevents the form from reloading the page
-    alert('Thank you for your query! We will get back to you shortly.');
-    e.target.reset(); // Resets the form fields
+    setIsSubmitting(true);
+    setSubmitMessage('');
+
+    // IMPORTANT: Paste your Google Apps Script Web app URL here
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbysLjKtv8MVKVhNKC-B4FxY_ikJDA7UcmtJCKsUGR6oj6SrqH2BQJ5W8lfIx40njNESEQ/exec';
+
+    const form = e.target;
+    const formData = new FormData(form);
+    
+    // Convert FormData to a plain object
+    const data = {};
+    formData.forEach((value, key) => {
+      data[key] = value;
+    });
+
+    try {
+      const response = await fetch(scriptURL, {
+        method: 'POST',
+        mode: 'no-cors', // Important for this type of request
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
+
+      setSubmitMessage('Success! Your query has been sent.');
+      form.reset(); // Resets the form fields
+
+    } catch (error) {
+      console.error('Error!', error.message);
+      setSubmitMessage('Error: Could not send your query. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -38,90 +76,32 @@ const MainBody = () => {
             <span className="stat-label">Reach & Network</span>
           </div>
         </div>
-        
-				<div className="about-features">
-  <div className="feature-item">
-    <div className="feature-icon">✈️</div>
-    <h3>Air Freight</h3>
-    <p>We offer fast and reliable air freight solutions for time-sensitive shipments, connecting you to global markets with speed and efficiency.</p>
-  </div>
-  <div className="feature-item">
-    <div className="feature-icon">🚢</div>
-    <h3>Sea Freight</h3>
-    <p>Our cost-effective sea freight services are perfect for large or bulk shipments, providing dependable transport across the world's oceans.</p>
-  </div>
-  <div className="feature-item">
-    <div className="feature-icon">🚚</div>
-    <h3>Road Transport</h3>
-    <p>With a robust network of ground transport, we ensure seamless domestic and cross-border delivery for all types of cargo.</p>
-  </div>
-  <div className="feature-item">
-    <div className="feature-icon">🌐</div>
-    <h3>Air / Sea Charters</h3>
-    <p>For urgent or oversized cargo, our charter services provide dedicated air and sea vessels tailored to your specific requirements.</p>
-  </div>
-  <div className="feature-item">
-    <div className="feature-icon">🛂</div>
-    <h3>Customs Brokerage</h3>
-    <p>Our expert team simplifies the customs process, ensuring compliance and swift clearance for all your import and export shipments.</p>
-  </div>
-</div>
+      </section>
+
+      <section id="services" className="container">
+        <h2>Our Core Services</h2>
+        <div className="services-grid">
+          {services.map((ele,key)=>(
+          <div className="service-card" key={key}>
+            <div className="service-icon">{ele.icon}</div>
+            <h3>{ele.title}</h3>
+            <p>{ele.description}</p>
+          </div>
+          ))}
+        </div>
       </section>
 
       {/* */}
       <section id="work" className="container">
         <h2>What Our Clients Say</h2>
         <div className="reviews-grid">
-            <div className="review-card">
-                <div className="rating">★★★★★</div>
-                <p>"Flawless execution on our international shipment. The customs clearance was smoother than ever."</p>
-                <h4>- Rohan Sharma</h4>
+          {reviews.map((ele,key)=>(
+            <div className="review-card" key={key}>
+                <div className="rating">{ele.rating}</div>
+                <p>{ele.review}</p>
+                <h4>- {ele.author}</h4>
             </div>
-            <div className="review-card">
-                <div className="rating">★★★★★</div>
-                <p>"Dwivedi Logistics is our go-to for all domestic freight. Reliable, timely, and excellent communication."</p>
-                <h4>- Priya Singh</h4>
-            </div>
-            <div className="review-card">
-                <div className="rating">★★★★☆</div>
-                <p>"Great service and competitive pricing. A small delay once, but they handled it professionally."</p>
-                <h4>- Ankit Patel</h4>
-            </div>
-            <div className="review-card">
-                <div className="rating">★★★★★</div>
-                <p>"The team is incredibly supportive and always available to answer questions. Highly recommended!"</p>
-                <h4>- Sunita Rao</h4>
-            </div>
-             <div className="review-card">
-                <div className="rating">★★★★★</div>
-                <p>"They handled our fragile cargo with utmost care. Everything arrived in perfect condition."</p>
-                <h4>- Vikram Mehta</h4>
-            </div>
-             <div className="review-card">
-                <div className="rating">★★★★★</div>
-                <p>"Their all-India network is impressive. We've never had an issue with remote deliveries."</p>
-                <h4>- Neha Gupta</h4>
-            </div>
-             <div className="review-card">
-                <div className="rating">★★★★☆</div>
-                <p>"Very satisfied with their service. The online tracking system is a great feature."</p>
-                <h4>- Sameer Khan</h4>
-            </div>
-             <div className="review-card">
-                <div className="rating">★★★★★</div>
-                <p>"The best price-to-service ratio we've found in the market. True professionals."</p>
-                <h4>- Pooja Desai</h4>
-            </div>
-             <div className="review-card">
-                <div className="rating">★★★★★</div>
-                <p>"International trade can be complex, but they make it seem easy. Exceptional team."</p>
-                <h4>- Arjun Kumar</h4>
-            </div>
-             <div className="review-card">
-                <div className="rating">★★★★★</div>
-                <p>"Fast, efficient, and trustworthy. We rely on them completely for our logistics needs."</p>
-                <h4>- Kavita Iyer</h4>
-            </div>
+          ))}
         </div>
       </section>
 
@@ -134,7 +114,11 @@ const MainBody = () => {
           <input type="text" name="from" placeholder="From (City/Port)" required />
           <input type="text" name="to" placeholder="To (City/Port)" required />
           <textarea name="description" placeholder="Describe your shipment needs..." rows="5" required></textarea>
-          <button type="submit" className="btn-submit">Submit Query</button>
+           <button type="submit" className="btn-submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Submitting...' : 'Submit Query'}
+          </button>
+          
+          {submitMessage && <p className="submit-message">{submitMessage}</p>}
         </form>
       </section>
 

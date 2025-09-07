@@ -1,0 +1,32 @@
+[
+  {
+    "icon": "✈️",
+    "title": "Air Freight",
+    "description": "Fast, reliable air cargo solutions for your time-sensitive shipments across the globe."
+  },
+  {
+    "icon": "🚢",
+    "title": "Sea Freight",
+    "description": "Cost-effective and dependable sea freight services for bulk goods and container shipping."
+  },
+  {
+    "icon": "🚚",
+    "title": "Road Freight",
+    "description": "Comprehensive road transport network for seamless last-mile and nationwide delivery."
+  },
+  {
+    "icon": "🏢",
+    "title": "Warehousing",
+    "description": "Secure and modern warehousing facilities to store, manage, and distribute your inventory."
+  },
+  {
+    "icon": "🔗",
+    "title": "Supply Chain Management",
+    "description": "End-to-end supply chain solutions to optimize your logistics and improve efficiency."
+  },
+  {
+    "icon": "🛂",
+    "title": "Custom Clearance",
+    "description": "Expert handling of all customs documentation and procedures for hassle-free import and export."
+  }
+]
