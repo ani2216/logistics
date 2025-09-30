@@ -60,11 +60,11 @@ const MainBody = () => {
       <section id="about" className="container">
         <h2>Your Trusted Partner in Logistics</h2>
         <div className="about-intro">
-          <p>Since <strong>2019</strong>, Dwivedi Logistics has become a trusted leader in supply chain solutions. We are dedicated to providing reliable, efficient, and customer-focused services. By blending deep industry expertise with modern technology, we deliver seamless, end-to-end logistics that empower your business to thrive.</p>
+          <p>Since <strong>2018</strong>, Dwivedi Logistics has become a trusted leader in supply chain solutions. We are dedicated to providing reliable, efficient, and customer-focused services. By blending deep industry expertise with modern technology, we deliver seamless, end-to-end logistics that empower your business to thrive.</p>
         </div>
         <div className="about-stats">
           <div className="stat-item">
-            <span className="stat-number">2019</span>
+            <span className="stat-number">2018</span>
             <span className="stat-label">Year Established</span>
           </div>
           <div className="stat-item">
