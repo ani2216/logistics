@@ -23,7 +23,6 @@ const Header = () => {
       <nav className="navbar">
         <a href="#" className="nav-logo">
           <img src={img} alt="Dwivedi Logistics Logo" className="logo-image" />
-          {/* <span>Dwivedi Logistics</span> */}
         </a>
         <ul className={`nav-menu ${isMenuOpen ? 'active' : ''}`}>
           <li className="nav-item"><a href="#about" onClick={(e) => handleScroll(e, '#about')} className="nav-link">About</a></li>
